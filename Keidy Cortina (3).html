@@ -1,0 +1,737 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Keidy Cortina</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: cabecera fija, hero con retrato y formas redondas, portafolio filtrable en rejilla, caso Double Cheese en banda oscura, servicios, sobre mí y contacto. */
+:root {
+  /* marca (fijos en ambos temas) */
+  --y: #FFC400; --o: #F27A00; --c: #FFF4DE; --b: #48220D;
+  /* semánticos */
+  --bg: #FFFBF2; --surface: #FFFFFF; --soft: #FFF4DE; --fg: #48220D; --muted: #7A5238;
+  --line: #F1DDB4; --accent: #FFC400; --accent-text: #A84C00; --on-accent: #48220D;
+  --band: #48220D; --on-band: #FFF4DE; --band-muted: #E7CBA4; --band-line: #6B3A1D;
+  --display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --r: 22px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1C0E06; --surface: #2A150A; --soft: #33190C; --fg: #FFF4DE; --muted: #D5B792;
+    --line: #4A2A17; --accent-text: #FFB84A; --band: #2A150A; --band-line: #4A2A17; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1C0E06; --surface: #2A150A; --soft: #33190C; --fg: #FFF4DE; --muted: #D5B792;
+  --line: #4A2A17; --accent-text: #FFB84A; --band: #2A150A; --band-line: #4A2A17; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg);
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+.section { padding-block: clamp(64px, 10vw, 120px); }
+.section-head { display: grid; gap: 14px; max-width: 640px; margin-bottom: clamp(32px, 5vw, 56px); }
+.section-head h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.section-head p { color: var(--muted); }
+
+/* botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: 700 0.98rem/1 var(--display); letter-spacing: 0.02em;
+  padding: 16px 26px; border-radius: 999px; border: 2px solid transparent; cursor: pointer; text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn svg { width: 18px; height: 18px; transition: transform .2s ease; }
+.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 6px 0 var(--o); }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--o); }
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--o); }
+.btn-primary:hover svg { transform: translateX(4px); }
+.btn-ghost { background: transparent; color: var(--fg); border-color: var(--fg); }
+.btn-ghost:hover { background: var(--fg); color: var(--bg); transform: translateY(-3px); }
+.btn:focus-visible, .chip:focus-visible, .nav a:focus-visible, .menu-btn:focus-visible, .copy:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .card:focus-visible {
+  outline: 3px solid var(--o); outline-offset: 3px;
+}
+
+/* cabecera */
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 900 1.25rem/1 var(--display); letter-spacing: -0.01em; }
+.brand-dot { width: 30px; height: 30px; border-radius: 50%; background: var(--y); display: grid; place-items: center; }
+.brand-dot svg { width: 18px; height: 14px; }
+.nav { display: flex; align-items: center; gap: 6px; }
+.nav a { text-decoration: none; font-weight: 500; font-size: 0.95rem; padding: 10px 14px; border-radius: 999px; transition: background-color .2s ease, color .2s ease; }
+.nav a:hover { background: var(--soft); }
+.nav a.active { background: var(--soft); font-weight: 600; }
+.nav a.nav-cta { background: var(--accent); color: var(--on-accent); font-weight: 700; margin-left: 6px; }
+.nav a.nav-cta:hover { background: var(--o); }
+.menu-btn { display: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--fg); background: transparent; color: var(--fg); cursor: pointer; place-items: center; }
+.menu-btn:hover { background: var(--soft); }
+.menu-btn svg { width: 22px; height: 22px; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; padding-block: clamp(40px, 7vw, 88px) clamp(56px, 8vw, 96px); }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.hero h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); margin-block: 18px 22px; }
+.hero h1 .hl { color: var(--accent-text); }
+.hero p.lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--muted); max-width: 34em; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.hero-visual { position: relative; display: grid; justify-items: center; gap: 22px; min-width: 0; }
+.avatar { position: relative; width: min(78vw, 380px); aspect-ratio: 1; }
+.avatar .ring { position: absolute; inset: -4% -6% 6% 6%; border-radius: 50%; background: var(--y); }
+.avatar .photo { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #FFE3A3; border: 6px solid var(--b); }
+.avatar .photo svg, .avatar .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar .crown { position: absolute; top: -9%; left: 8%; width: 24%; transform: rotate(-12deg); animation: bob 5s ease-in-out infinite; }
+.avatar .spark { position: absolute; right: -6%; bottom: 8%; width: 24%; animation: bob 6s ease-in-out infinite reverse; }
+.chips-static { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tag { font-size: 0.82rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(var(--rot, 0deg)); } 50% { transform: translateY(-8px) rotate(var(--rot, 0deg)); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero-grid > * { animation: rise .7s ease both; }
+.hero-grid > *:nth-child(2) { animation-delay: .15s; }
+.bg-circle { position: absolute; border-radius: 50%; background: var(--y); pointer-events: none; }
+.bg-circle.a { width: 320px; height: 320px; top: -150px; right: -110px; opacity: .9; }
+.bg-circle.b { width: 160px; height: 160px; bottom: -80px; left: -60px; background: #FFE3A3; }
+:root[data-theme="dark"] .bg-circle.b { background: #4A2A17; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bg-circle.b { background: #4A2A17; } }
+
+/* franja */
+.strip { background: var(--y); color: var(--b); overflow: hidden; border-block: 3px solid var(--b); }
+.strip-track { display: flex; width: max-content; animation: slide 28s linear infinite; }
+.strip span { font: 900 1.15rem/1 var(--display); letter-spacing: .04em; text-transform: uppercase; padding: 18px 26px; display: inline-flex; align-items: center; gap: 52px; white-space: nowrap; }
+.strip span::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--o); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* portafolio */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+.chip { font: 600 0.92rem/1 var(--body); padding: 12px 20px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; transition: all .2s ease; }
+.chip:hover { border-color: var(--o); transform: translateY(-2px); }
+.chip[aria-pressed="true"] { background: var(--b); border-color: var(--b); color: var(--c); }
+:root[data-theme="dark"] .chip[aria-pressed="true"] { background: var(--y); border-color: var(--y); color: var(--b); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip[aria-pressed="true"] { background: var(--y); border-color: var(--y); color: var(--b); } }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation: rise .5s ease both; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 16px 0 -6px var(--y); border-color: var(--o); }
+.card .art { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 4 / 5; }
+.card .art text { font-family: var(--display); font-weight: 900; }
+.card-body { padding: 16px 18px 20px; display: grid; gap: 4px; }
+.card-body .cat { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); }
+.card-body h3 { font-size: 1.1rem; }
+.card-body p { font-size: .88rem; color: var(--muted); }
+.card[hidden] { display: none; }
+
+/* caso */
+.band { background: var(--band); color: var(--on-band); position: relative; overflow: hidden; }
+.band .eyebrow { color: var(--y); }
+.band .section-head p { color: var(--band-muted); }
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.case-grid > * { min-width: 0; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+.sw { display: grid; gap: 8px; }
+.sw i { display: block; height: 64px; border-radius: 14px; border: 2px solid var(--band-line); }
+.sw b { font-size: .85rem; }
+.sw small { color: var(--band-muted); font-size: .78rem; display: block; line-height: 1.3; }
+.type-sample { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 18px 20px; border: 1px solid var(--band-line); border-radius: 18px; }
+.type-sample .aa { font: 900 3rem/1 var(--display); color: var(--y); }
+.type-sample p { color: var(--band-muted); font-size: .9rem; }
+.type-sample strong { color: var(--on-band); font-family: var(--display); }
+.values { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.values span { border: 1px solid var(--band-line); border-radius: 999px; padding: 6px 14px; font-size: .84rem; }
+.menu-card { background: var(--c); color: var(--b); border-radius: 26px; border: 3px solid var(--o); overflow: hidden; box-shadow: 10px 10px 0 var(--y); }
+.menu-card header { background: var(--y); padding: 18px 24px; font: 900 1.2rem/1 var(--display); letter-spacing: .04em; text-align: center; }
+.menu-card ul { list-style: none; margin: 0; padding: 8px 24px; }
+.menu-card li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 16px 0; border-bottom: 1px dashed #E3C58A; font-weight: 500; }
+.menu-card li:last-child { border-bottom: 0; }
+.menu-card li b { font: 800 1.1rem/1 var(--display); white-space: nowrap; }
+.menu-card li span { font-family: var(--display); font-weight: 800; }
+.promos { display: grid; gap: 10px; padding: 8px 24px 26px; }
+.promo { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: var(--b); color: var(--c); border-radius: 16px; padding: 14px 18px; font-weight: 500; font-size: .95rem; }
+.promo b { font-family: var(--display); color: var(--y); white-space: nowrap; }
+.vip { margin-top: 26px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+.vip .vip-card { background: #2E1507; border: 2px solid var(--band-line); border-radius: 20px; padding: 20px; display: flex; align-items: center; gap: 16px; }
+.vip .vip-card svg { width: 54px; flex: none; }
+.vip .vip-card strong { font: 900 1.05rem/1.2 var(--display); display: block; }
+.vip .vip-card span { color: var(--band-muted); font-size: .88rem; }
+.vip .badge { background: var(--y); color: var(--b); border-radius: 14px; text-align: center; font: 900 .95rem/1 var(--display); padding: 14px; letter-spacing: .06em; }
+
+/* servicios */
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 28px 24px; display: grid; gap: 14px; align-content: start; min-width: 0; transition: transform .25s ease, background-color .25s ease, border-color .25s ease; }
+.svc:hover { transform: translateY(-6px); border-color: var(--o); background: var(--soft); }
+.svc .ico { width: 56px; height: 56px; border-radius: 18px; background: var(--y); display: grid; place-items: center; transition: transform .25s ease; }
+.svc:hover .ico { transform: rotate(-8deg) scale(1.06); }
+.svc .ico svg { width: 28px; height: 28px; stroke: var(--b); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.svc h3 { font-size: 1.25rem; }
+.svc p { color: var(--muted); font-size: .94rem; }
+.svc ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .88rem; }
+.svc li { display: flex; gap: 10px; align-items: center; }
+.svc li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--o); flex: none; }
+
+/* sobre mí */
+.about { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+.about > * { min-width: 0; }
+.about-art { background: var(--soft); border-radius: 36px; padding: clamp(24px, 4vw, 44px); border: 1px solid var(--line); display: grid; gap: 14px; }
+.about-art .line { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; font-weight: 600; transition: transform .2s ease; }
+.about-art .line:hover { transform: translateX(6px); }
+.about-art .dot { width: 38px; height: 38px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 900 .9rem/1 var(--display); color: var(--b); }
+.about h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-block: 14px 20px; }
+.about p { color: var(--muted); max-width: 34em; }
+.about p + p { margin-top: 14px; }
+
+/* contacto */
+.contact { background: var(--y); color: var(--b); position: relative; overflow: hidden; }
+.contact .eyebrow { color: var(--b); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 6vw, 72px); align-items: start; position: relative; }
+.contact-grid > * { min-width: 0; }
+.contact h2 { font-size: clamp(2.2rem, 6vw, 4rem); margin-block: 14px 18px; }
+.contact p.sub { max-width: 28em; font-weight: 500; }
+.mail { margin-top: 26px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--c); border-radius: 18px; padding: 12px 14px 12px 18px; font-weight: 600; }
+.copy { font: 700 .82rem/1 var(--display); background: var(--b); color: var(--c); border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
+.copy:hover { background: var(--o); color: var(--b); transform: translateY(-2px); }
+form { background: var(--c); border-radius: 28px; padding: clamp(20px, 4vw, 34px); display: grid; gap: 16px; box-shadow: 8px 8px 0 var(--b); }
+.field { display: grid; gap: 6px; }
+label { font-size: .85rem; font-weight: 600; }
+input, select, textarea { font: 500 1rem/1.4 var(--body); width: 100%; background: #fff; color: #48220D; border: 2px solid #E8CF9C; border-radius: 14px; padding: 13px 14px; transition: border-color .2s ease; }
+input:hover, select:hover, textarea:hover { border-color: var(--o); }
+textarea { min-height: 120px; resize: vertical; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+form .btn-primary { background: var(--b); color: var(--c); box-shadow: 0 6px 0 var(--o); width: 100%; }
+form .btn-primary:hover { background: #5B2D12; }
+.result { display: grid; gap: 12px; background: #fff; border: 2px dashed var(--o); border-radius: 16px; padding: 16px; font-size: .92rem; }
+.result[hidden] { display: none; }
+.result pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 500 .88rem/1.5 var(--body); color: #48220D; }
+.result .copy { justify-self: start; }
+
+footer { padding-block: 34px; border-top: 1px solid var(--line); }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; color: var(--muted); font-size: .9rem; }
+
+/* responsive */
+@media (max-width: 1020px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .services { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .menu-btn { display: grid; }
+  .nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 18px max(16px, env(safe-area-inset-left, 0px)); gap: 4px; display: none; }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 16px; }
+  .nav a.nav-cta { margin: 8px 0 0; text-align: center; }
+  .hero-grid, .case-grid, .about, .contact-grid { grid-template-columns: 1fr; }
+  .hero-visual { order: -1; }
+  .avatar { width: min(66vw, 300px); }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .grid { gap: 14px; }
+  .services { grid-template-columns: 1fr; }
+  .swatches { grid-template-columns: repeat(2, 1fr); }
+  .two { grid-template-columns: 1fr; }
+  .card-body { padding: 12px 14px 16px; }
+  .card-body p { display: none; }
+  .btn { width: 100%; }
+  .cta-row { flex-direction: column; }
+}
+@media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<!-- Recursos gráficos del brand book, reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="burger" viewBox="0 0 100 100">
+      <path d="M18 46a32 28 0 0 1 64 0z" fill="#48220D"/>
+      <circle cx="40" cy="30" r="1.8" fill="#FFF4DE"/><circle cx="55" cy="25" r="1.8" fill="#FFF4DE"/><circle cx="66" cy="34" r="1.8" fill="#FFF4DE"/>
+      <rect x="12" y="49" width="76" height="8" rx="4" fill="#F27A00"/>
+      <rect x="16" y="59" width="68" height="9" rx="4.5" fill="#48220D"/>
+      <rect x="14" y="70" width="72" height="11" rx="5.5" fill="#FFC400"/>
+    </symbol>
+    <symbol id="crown" viewBox="0 0 100 70">
+      <path d="M8 62 L14 14 L34 38 L50 8 L66 38 L86 14 L92 62 Z" fill="#FFC400" stroke="#48220D" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="14" cy="14" r="6" fill="#48220D"/><circle cx="50" cy="8" r="6" fill="#48220D"/><circle cx="86" cy="14" r="6" fill="#48220D"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 60 40">
+      <path d="M10 30 L17 20 M30 26 V12 M50 30 L43 20" stroke="#F27A00" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="cheese" viewBox="0 0 80 50">
+      <path d="M0 0 H80 L70 14 L52 46 L40 20 L28 40 L12 10 Z" fill="#FFC400"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio" aria-label="Keidy Cortina, inicio">
+      <span class="brand-dot"><svg viewBox="0 0 100 70" aria-hidden="true"><use href="#crown"/></svg></span>
+      keidy cortina
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#caso">Caso</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a class="nav-cta" href="#contacto">Contactar</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- INICIO -->
+<section class="hero" id="inicio">
+  <span class="bg-circle a" aria-hidden="true"></span>
+  <span class="bg-circle b" aria-hidden="true"></span>
+  <div class="wrap hero-grid" style="position:relative">
+    <div>
+      <p class="eyebrow">Creadora de contenido digital</p>
+      <h1>Contenido que <span class="hl">se antoja</span>.</h1>
+      <p class="lead">Diseño ilustraciones, piezas para redes sociales, flyers e identidades visuales para marcas con sabor propio. Colores vivos, mensajes claros y una imagen que se reconoce a la primera.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contacto">Contactar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#portafolio">Ver portafolio</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar">
+        <span class="ring" aria-hidden="true"></span>
+        <!-- Para usar tu foto: reemplaza el <svg> de abajo por <img src="..." alt="Keidy Cortina"> -->
+        <div class="photo" role="img" aria-label="Retrato de Keidy Cortina">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#FFE3A3"/><circle cx="100" cy="78" r="36" fill="#48220D"/><path d="M28 200c0-44 32-70 72-70s72 26 72 70z" fill="#48220D"/><circle cx="100" cy="84" r="26" fill="#FFF4DE"/></svg>
+        </div>
+        <svg class="crown" viewBox="0 0 100 70" aria-hidden="true"><use href="#crown"/></svg>
+        <svg class="spark" viewBox="0 0 60 40" aria-hidden="true"><use href="#spark"/></svg>
+      </div>
+      <div class="chips-static" aria-label="Especialidades">
+        <span class="tag">Ilustraciones</span><span class="tag">Redes sociales</span><span class="tag">Flyers</span><span class="tag">Branding</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Ilustraciones</span><span>Redes sociales</span><span>Flyers</span><span>Branding</span>
+    <span>Ilustraciones</span><span>Redes sociales</span><span>Flyers</span><span>Branding</span>
+    <span>Ilustraciones</span><span>Redes sociales</span><span>Flyers</span><span>Branding</span>
+    <span>Ilustraciones</span><span>Redes sociales</span><span>Flyers</span><span>Branding</span>
+  </div>
+</div>
+
+<!-- PORTAFOLIO -->
+<section class="section" id="portafolio">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Portafolio</p>
+      <h2>Piezas pensadas para verse y provocar</h2>
+      <p>Proyecto destacado: la identidad de Double Cheese, una marca de hamburguesas. Filtra por categoría para ver cada tipo de trabajo.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar por categoría">
+      <button class="chip" data-filter="all" aria-pressed="true">Todos</button>
+      <button class="chip" data-filter="ilustraciones" aria-pressed="false">Ilustraciones</button>
+      <button class="chip" data-filter="redes" aria-pressed="false">Redes sociales</button>
+      <button class="chip" data-filter="flyer" aria-pressed="false">Flyer</button>
+      <button class="chip" data-filter="branding" aria-pressed="false">Branding</button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- Branding: logotipo -->
+      <article class="card" data-cat="branding" tabindex="0">
+        <svg class="art" viewBox="0 0 400 500" role="img" aria-label="Logotipo Double Cheese con corona y hamburguesa">
+          <rect width="400" height="500" fill="#FFF4DE"/>
+          <circle cx="30" cy="40" r="90" fill="#FFC400"/>
+          <use href="#crown" x="150" y="105" width="100" height="70"/>
+          <use href="#burger" x="140" y="168" width="120" height="120"/>
+          <text x="200" y="338" text-anchor="middle" font-size="48" fill="#48220D">DOUBLE</text>
+          <text x="200" y="392" text-anchor="middle" font-size="58" fill="#F27A00">CHEESE</text>
+          <rect x="108" y="406" width="184" height="6" fill="#48220D"/>
+        </svg>
+        <div class="card-body"><span class="cat">Branding</span><h3>Logotipo Double Cheese</h3><p>Corona, hamburguesa y tipografía gruesa.</p></div>
+      </article>
+
+      <!-- Branding: empaques -->
+      <article class="card" data-cat="branding" tabindex="0">
+        <svg class="art" viewBox="0 0 400 500" role="img" aria-label="Caja y vaso en crema con acentos amarillos">
+          <rect width="400" height="500" fill="#48220D"/>
+          <rect x="34" y="190" width="230" height="180" rx="18" fill="#FFF4DE" stroke="#F27A00" stroke-width="5"/>
+          <path d="M34 208a18 18 0 0 1 18-18h194a18 18 0 0 1 18 18v42H34z" fill="#FFC400" stroke="#F27A00" stroke-width="5"/>
+          <use href="#crown" x="119" y="262" width="60" height="42"/>
+          <use href="#burger" x="109" y="294" width="80" height="60"/>
+          <text x="149" y="346" text-anchor="middle" font-size="0" fill="#48220D">.</text>
+          <path d="M288 215 H372 L358 392 H302 Z" fill="#FFF4DE"/>
+          <path d="M288 215 H372 L369 262 H291 Z" fill="#FFC400"/>
+          <use href="#crown" x="312" y="284" width="36" height="25"/>
+          <text x="330" y="338" text-anchor="middle" font-size="13" fill="#48220D">DOUBLE</text>
+          <text x="330" y="354" text-anchor="middle" font-size="14" fill="#F27A00">CHEESE</text>
+          <text x="200" y="100" text-anchor="middle" font-size="40" fill="#FFF4DE">EMPAQUES</text>
+          <text x="200" y="140" text-anchor="middle" font-size="18" fill="#FFC400">CAJA + VASO</text>
+          <rect x="150" y="440" width="100" height="6" rx="3" fill="#F27A00"/>
+        </svg>
+        <div class="card-body"><span class="cat">Branding</span><h3>Caja y vaso</h3><p>Crema con acentos amarillos y detalles de queso.</p></div>
+      </article>
+
+      <!-- Ilustraciones: set -->
+      <article class="card" data-cat="ilustraciones" tabindex="0">
+        <svg class="art" viewBox="0 0 400 500" role="img" aria-label="Set de ilustraciones: hamburguesa, corona, queso, destellos, formas redondas y líneas">
+          <rect width="400" height="500" fill="#FFF4DE"/>
+          <text x="36" y="70" font-size="32" fill="#48220D">Detalles que</text>
+          <text x="36" y="108" font-size="32" fill="#48220D">hacen marca</text>
+          <g fill="#fff" stroke="#F1DDB4" stroke-width="3">
+            <rect x="36" y="150" width="100" height="120" rx="18"/><rect x="150" y="150" width="100" height="120" rx="18"/><rect x="264" y="150" width="100" height="120" rx="18"/>
+            <rect x="36" y="286" width="100" height="120" rx="18"/><rect x="150" y="286" width="100" height="120" rx="18"/><rect x="264" y="286" width="100" height="120" rx="18"/>
+          </g>
+          <use href="#burger" x="52" y="170" width="68" height="68"/>
+          <use href="#crown" x="166" y="186" width="68" height="48"/>
+          <use href="#cheese" x="276" y="190" width="76" height="48"/>
+          <use href="#spark" x="166" y="322" width="68" height="46"/>
+          <circle cx="314" cy="338" r="30" fill="#FFE3A3"/><circle cx="314" cy="338" r="18" fill="#FFC400"/>
+          <g stroke="#48220D" stroke-width="5" stroke-linecap="round"><path d="M58 322h56M72 338h42M58 354h56"/></g>
+          <g font-size="11" fill="#48220D" text-anchor="middle"><text x="86" y="260">Hamburguesa</text><text x="200" y="260">Corona</text><text x="314" y="260">Queso</text><text x="86" y="396">Líneas</text><text x="200" y="396">Destellos</text><text x="314" y="396">Formas redondas</text></g>
+          <rect x="36" y="440" width="328" height="6" rx="3" fill="#FFC400"/>
+        </svg>
+        <div class="card-body"><span class="cat">Ilustraciones</span><h3>Set de recursos</h3><p>Formas simples, redondeadas y de alto contraste.</p></div>
+      </article>
+
+      <!-- Ilustraciones: patrón -->
+      <article class="card" data-cat="ilustraciones" tabindex="0">
+        <svg class="art" viewBox="0 0 400 500" role="img" aria-label="Patrón de círculos amarillos y coronas">
+          <defs>
+            <pattern id="pat" width="80" height="80" patternUnits="userSpaceOnUse">
+              <circle cx="20" cy="22" r="13" fill="#FFC400"/>
+              <use href="#crown" x="48" y="52" width="26" height="18"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="500" fill="#FFE3A3"/>
+          <rect width="400" height="500" fill="url(#pat)"/>
+          <rect x="50" y="190" width="300" height="120" rx="26" fill="#FFF4DE" stroke="#48220D" stroke-width="5"/>
+          <text x="200" y="244" text-anchor="middle" font-size="34" fill="#48220D">PATRÓN</text>
+          <text x="200" y="282" text-anchor="middle" font-size="22" fill="#F27A00">DOUBLE CHEESE</text>
+        </svg>
+        <div class="card-body"><span class="cat">Ilustraciones</span><h3>Patrón de marca</h3><p>Para papel envoltorio, cajas, vasos y stickers.</p></div>
+      </article>
+
+      <!-- Redes: 2x1 -->
+      <article class="card" data-cat="redes" tabindex="0">
+        <svg class="art" viewBox="0 0 400 500" role="img" aria-label="Publicación 2 x 1 los martes">
+          <rect width="400" height="500" fill="#FFC400"/>
+          <circle cx="340" cy="90" r="120" fill="#FFE3A3"/>
+          <use href="#crown" x="36" y="40" width="64" height="45"/>
+          <text x="36" y="250" font-size="150" fill="#48220D" textLength="330" lengthAdjust="spacingAndGlyphs">2 x 1</text>
+          <rect x="36" y="280" width="190" height="52" rx="26" fill="#48220D"/>
+          <text x="131" y="315" text-anchor="middle" font-size="24" fill="#FFF4DE">MARTES</text>
+          <use href="#burger" x="210" y="310" width="190" height="190"/>
+          <use href="#spark" x="36" y="360" width="80" height="54"/>
+          <text x="36" y="460" font-size="20" fill="#48220D">DOUBLE CHEESE</text>
+        </svg>
+        <div class="card-body"><span class="cat">Redes sociales</span><h3>Post 2 x 1 martes</h3><p>Mensaje breve con energía y humor.</p></div>
+      </article>
+
+      <!-- Redes: VIP -->
+      <article class="card" data-cat="redes" tabindex="0">
+        <svg class="art" viewBox="0 0 400 500" role="img" aria-label="Tarjeta de cliente VIP">
+          <rect width="400" height="500" fill="#FFF4DE"/>
+          <circle cx="360" cy="40" r="90" fill="#FFC400"/>
+          <rect x="30" y="120" width="340" height="210" rx="26" fill="#48220D"/>
+          <use href="#crown" x="170" y="150" width="60" height="42"/>
+          <use href="#burger" x="165" y="188" width="70" height="60"/>
+          <text x="200" y="278" text-anchor="middle" font-size="26" fill="#FFF4DE">DOUBLE</text>
+          <text x="200" y="308" text-anchor="middle" font-size="26" fill="#FFC400">CHEESE</text>
+          <rect x="30" y="346" width="340" height="56" rx="18" fill="#FFC400"/>
+          <text x="200" y="383" text-anchor="middle" font-size="24" fill="#48220D">CLIENTE VIP</text>
+          <text x="200" y="446" text-anchor="middle" font-size="19" fill="#48220D">Burger gratis en tu cumpleaños</text>
+        </svg>
+        <div class="card-body"><span class="cat">Redes sociales</span><h3>Tarjeta Cliente VIP</h3><p>Fidelización con beneficio de cumpleaños.</p></div>
+      </article>
+
+      <!-- Flyer: menú -->
+      <article class="card" data-cat="flyer" tabindex="0">
+        <svg class="art" viewBox="0 0 400 500" role="img" aria-label="Menú Double Cheese con precios">
+          <rect width="400" height="500" fill="#FFF4DE"/>
+          <path transform="scale(2)" d="M0 0H200V30C200 50 180 56 172 40C166 26 150 28 148 44C146 66 120 66 118 44C116 30 100 30 96 44C92 60 70 62 66 44C62 28 40 30 34 46C28 60 6 58 0 40Z" fill="#FFC400"/>
+          <text x="200" y="76" text-anchor="middle" font-size="44" fill="#48220D">MENÚ</text>
+          <g font-size="23" fill="#48220D">
+            <text x="40" y="182">La Doble Rey</text><text x="360" y="182" text-anchor="end">$28.000</text>
+            <text x="40" y="244">La Mega Queso</text><text x="360" y="244" text-anchor="end">$34.000</text>
+            <text x="40" y="306">La Explosiva</text><text x="360" y="306" text-anchor="end">$31.000</text>
+          </g>
+          <g stroke="#E3C58A" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"><path d="M40 204H360M40 266H360M40 328H360"/></g>
+          <rect x="40" y="368" width="320" height="52" rx="26" fill="#F27A00"/>
+          <text x="200" y="403" text-anchor="middle" font-size="22" fill="#48220D">2 x 1 MARTES</text>
+          <text x="200" y="460" text-anchor="middle" font-size="16" fill="#48220D">Combo pareja $45.000</text>
+        </svg>
+        <div class="card-body"><span class="cat">Flyer</span><h3>Menú y promociones</h3><p>Precios y combos legibles de un vistazo.</p></div>
+      </article>
+
+      <!-- Flyer: combo familiar -->
+      <article class="card" data-cat="flyer" tabindex="0">
+        <svg class="art" viewBox="0 0 400 500" role="img" aria-label="Combo familiar de cuatro hamburguesas por 88.000 pesos">
+          <rect width="400" height="500" fill="#F27A00"/>
+          <text x="200" y="78" text-anchor="middle" font-size="46" fill="#48220D">COMBO</text>
+          <text x="200" y="128" text-anchor="middle" font-size="46" fill="#48220D">FAMILIAR</text>
+          <circle cx="200" cy="290" r="118" fill="#FFF4DE"/>
+          <circle cx="200" cy="290" r="100" fill="none" stroke="#FFC400" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+          <text x="200" y="302" text-anchor="middle" font-size="52" fill="#48220D">$88.000</text>
+          <text x="200" y="336" text-anchor="middle" font-size="19" fill="#48220D">4 hamburguesas</text>
+          <use href="#crown" x="170" y="212" width="60" height="42"/>
+          <use href="#burger" x="12" y="330" width="110" height="110"/>
+          <use href="#burger" x="278" y="330" width="110" height="110"/>
+          <rect x="70" y="446" width="260" height="40" rx="20" fill="#48220D"/>
+          <text x="200" y="473" text-anchor="middle" font-size="17" fill="#FFF4DE">DOUBLE CHEESE</text>
+        </svg>
+        <div class="card-body"><span class="cat">Flyer</span><h3>Combo familiar</h3><p>Una oferta clara con precio protagonista.</p></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Servicios</p>
+      <h2>Cuatro formas de hacer crecer tu marca</h2>
+      <p>Cada servicio mantiene la misma paleta, tipografía y recursos para que todo se vea coherente.</p>
+    </div>
+    <div class="services">
+      <article class="svc">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
+        <h3>Branding</h3>
+        <p>Una identidad completa, lista para aplicar en todos los puntos de contacto.</p>
+        <ul><li>Logotipo</li><li>Paleta y tipografía</li><li>Guía de identidad</li></ul>
+      </article>
+      <article class="svc">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19.5 7.5a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14.5 6.5l3 3"/></svg></span>
+        <h3>Ilustraciones</h3>
+        <p>Dibujos simples, redondeados y de alto contraste que se reconocen al instante.</p>
+        <ul><li>Íconos y personajes</li><li>Patrones y texturas</li><li>Elementos para empaques</li></ul>
+      </article>
+      <article class="svc">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></span>
+        <h3>Redes sociales</h3>
+        <p>Publicaciones e historias con mensajes breves, divertidos y fáciles de leer.</p>
+        <ul><li>Posts y carruseles</li><li>Historias</li><li>Tarjetas de fidelización</li></ul>
+      </article>
+      <article class="svc">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span>
+        <h3>Flyers</h3>
+        <p>Menús y promociones donde el precio y el producto se leen primero.</p>
+        <ul><li>Menús</li><li>Combos y ofertas</li><li>Piezas impresas y digitales</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CASO DOUBLE CHEESE -->
+<section class="section band" id="caso">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Caso: Double Cheese</p>
+      <h2>Más sabor, más beneficios</h2>
+      <p>Una marca de comida rápida con hamburguesas abundantes, mucho queso y una comunicación cercana. Así se ve el sistema aplicado en el menú, las promociones y la fidelización.</p>
+    </div>
+    <div class="case-grid">
+      <div>
+        <h3 style="font-size:1.3rem">Paleta</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#FFC400"></i><b>Amarillo queso</b><small>#FFC400<br>Energía y protagonismo</small></div>
+          <div class="sw"><i style="background:#F27A00"></i><b>Naranja</b><small>#F27A00<br>Sabor y dinamismo</small></div>
+          <div class="sw"><i style="background:#FFF4DE"></i><b>Crema</b><small>#FFF4DE<br>Equilibrio y limpieza</small></div>
+          <div class="sw"><i style="background:#48220D"></i><b>Marrón</b><small>#48220D<br>Contraste y confianza</small></div>
+        </div>
+        <div class="type-sample">
+          <span class="aa" aria-hidden="true">Aa</span>
+          <p><strong>Títulos en sans serif gruesa.</strong><br>Textos en sans serif clara. Estilo juvenil, directo y legible.</p>
+        </div>
+        <div class="values" aria-label="Valores de marca">
+          <span>Sabor</span><span>Calidad</span><span>Rapidez</span><span>Creatividad</span><span>Fidelidad</span>
+        </div>
+        <div class="vip">
+          <div class="vip-card">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#crown" x="15" y="6" width="70" height="49"/><use href="#burger" x="12" y="50" width="76" height="50"/></svg>
+            <div><strong>Cliente VIP</strong><span>Burger gratis por cumpleaños para clientes VIP.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="menu-card">
+          <header>MENÚ DOUBLE CHEESE</header>
+          <ul>
+            <li><span>La Doble Rey</span><b>$28.000</b></li>
+            <li><span>La Mega Queso</span><b>$34.000</b></li>
+            <li><span>La Explosiva</span><b>$31.000</b></li>
+          </ul>
+          <div class="promos">
+            <div class="promo"><span>Promoción</span><b>2 x 1 martes</b></div>
+            <div class="promo"><span>Combo pareja</span><b>$45.000</b></div>
+            <div class="promo"><span>Combo familiar · 4 hamburguesas</span><b>$88.000</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section class="section" id="sobre-mi">
+  <div class="wrap about">
+    <div class="about-art" aria-label="Cómo trabajo">
+      <div class="line"><span class="dot" style="background:var(--y)">1</span>Brief: conversamos sobre tu marca y tu público</div>
+      <div class="line"><span class="dot" style="background:var(--o)">2</span>Propuesta: bocetos y paleta para aprobar</div>
+      <div class="line"><span class="dot" style="background:#FFE3A3">3</span>Entrega: archivos listos para redes e impresión</div>
+    </div>
+    <div>
+      <p class="eyebrow">Sobre mí</p>
+      <h2>Hola, soy Keidy</h2>
+      <p>Soy creadora de contenido digital. Convierto la personalidad de una marca en piezas que se entienden rápido: ilustraciones, publicaciones para redes, flyers e identidades visuales completas.</p>
+      <p>Me gustan los colores cálidos, las formas redondeadas y los mensajes directos. Trabajo con una guía de marca clara para que cada pieza nueva se vea como parte de la misma familia.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="#contacto">Contactar</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Contacto</p>
+      <h2>¿Hacemos algo delicioso juntos?</h2>
+      <p class="sub">Cuéntame qué necesitas y qué quieres que sienta quien vea tu marca. Respondo con una propuesta clara.</p>
+      <div class="mail">
+        <span id="mailText">hola@keidycortina.com</span>
+        <button class="copy" type="button" id="copyMail">Copiar</button>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre"></div>
+        <div class="field"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required placeholder="tu@correo.com"></div>
+      </div>
+      <div class="field">
+        <label for="servicio">Servicio</label>
+        <select id="servicio" name="servicio">
+          <option>Branding</option><option>Ilustraciones</option><option>Redes sociales</option><option>Flyer</option><option>Otro</option>
+        </select>
+      </div>
+      <div class="field"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" required placeholder="Cuéntame sobre tu proyecto"></textarea></div>
+      <button class="btn btn-primary" type="submit">Preparar mensaje</button>
+      <div class="result" id="result" hidden aria-live="polite">
+        <strong>Tu mensaje está listo.</strong>
+        <pre id="resultText"></pre>
+        <span>Cópialo y envíalo al correo que aparece a la izquierda.</span>
+        <button class="copy" type="button" id="copyMsg">Copiar mensaje</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#inicio">keidy cortina</a>
+    <span>Ilustraciones · Redes sociales · Flyers · Branding</span>
+    <span>Proyecto destacado: Double Cheese</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  var btn = document.getElementById('menuBtn');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // filtro del portafolio
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#grid .card');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      cards.forEach(function (card) {
+        var show = f === 'all' || card.getAttribute('data-cat') === f;
+        card.hidden = !show;
+        if (show) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = ''; }
+      });
+    });
+  });
+
+  // enlace activo según la sección visible
+  var links = {};
+  document.querySelectorAll('.nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && links[en.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+          links[en.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['inicio', 'portafolio', 'servicios', 'caso', 'sobre-mi'].forEach(function (id) {
+      var el = document.getElementById(id); if (el) io.observe(el);
+    });
+  }
+
+  // copiar texto
+  function copyText(text, button, label) {
+    function done() { var old = button.textContent; button.textContent = 'Copiado'; setTimeout(function () { button.textContent = old; }, 1600); }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta);
+    }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  }
+  document.getElementById('copyMail').addEventListener('click', function (e) {
+    copyText(document.getElementById('mailText').textContent, e.currentTarget);
+  });
+
+  // formulario: prepara el texto, no lo envía
+  var form = document.getElementById('form');
+  var result = document.getElementById('result');
+  var resultText = document.getElementById('resultText');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = form.nombre.value.trim(), c = form.correo.value.trim(), m = form.mensaje.value.trim();
+    if (!n || !c || !m) { (!n ? form.nombre : !c ? form.correo : form.mensaje).focus(); return; }
+    resultText.textContent = 'Asunto: Proyecto de ' + form.servicio.value + '\n\nHola Keidy, soy ' + n + ' (' + c + ').\n\n' + m;
+    result.hidden = false;
+  });
+  document.getElementById('copyMsg').addEventListener('click', function (e) {
+    copyText(resultText.textContent, e.currentTarget);
+  });
+})();
+</script>
+
+</body></html>
